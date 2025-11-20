@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI PRO TRADER | المحلل المحترف</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    </head>
+<body>
+
+    <!-- LOADER -->
+    <div class="loader-overlay" id="loader">
+        <div class="spinner"></div>
+        <div class="loading-text">INITIALIZING AI CORE...</div>
+    </div>
+
+    <header>
+        <div style="margin-bottom: 10px;"><span class="status-dot"></span> SYSTEM ONLINE</div>
+        <h1>AI <span>TRADER</span> PRO</h1>
+        <p style="color: var(--text-muted);">نظام التحليل المالي المتطور - الإصدار الحقيقي</p>
+    </header>
+
+    <div class="control-panel">
+        <div class="input-group">
+            <label><i class="fas fa-coins"></i> ZODIAC PAIR</label>
+            <select id="pairSelect" onchange="resetInterface()">
+                <!-- JS will populate this -->
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label><i class="fas fa-clock"></i> TIMEFRAME</label>
+            <select id="timeframeSelect" onchange="resetInterface()">
+                <option value="1min">1 Minute (Scalping)</option>
+                <option value="5min">5 Minutes</option>
+                <option value="15min">15 Minutes</option>
+                <option value="30min">30 Minutes</option>
+                <option value="45min">45 Minutes</option>
+                <option value="1h">1 Hour</option>
+            </select>
+        </div>
+
+        <button id="analyzeBtn" onclick="runAnalysis()">
+            تحليل الأسواق <i class="fas fa-bolt"></i>
+        </button>
+    </div>
+
+    <div class="results-container" id="resultsContainer">
+        <div class="dashboard">
+            <div class="dash-header">
+                <div>
+                    <div class="pair-title" id="resPair">EUR/USD</div>
+                    <small style="color:#888" id="resTimeframe">1 Hour</small>
+                </div>
+                <div class="price-tag" id="resPrice">1.08420</div>
+            </div>
+
+            <div class="main-decision">
+                <div class="decision-text wait" id="finalDecision">WAIT</div>
+                <div class="confidence-bar-bg">
+                    <div class="confidence-bar-fill bg-wait" id="confidenceBar"></div>
+                </div>
+                <div style="margin-top: 10px; color: #888;">قوة الإشارة: <span id="confidenceText">0%</span></div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-label">MOMENTUM (RSI)</div>
+                    <div class="stat-value" id="rsiValue">--</div>
+                    <div class="stat-sub" id="rsiStatus">Neutral</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">OSCILLATOR (STOCH)</div>
+                    <div class="stat-value" id="stochValue">K: -- D: --</div>
+                    <div class="stat-sub" id="stochSignal">Neutral</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">TREND (EMA)</div>
+                    <div class="stat-value" id="emaValue">--</div>
+                    <div class="stat-sub" id="emaDetails">Calculating...</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">PRICE ACTION</div>
+                    <div class="stat-value" id="patternValue">--</div>
+                    <div class="stat-sub">Candle Pattern</div>
+                </div>
+            </div>
+
+            <div class="ai-log">
+                <div><i class="fas fa-terminal"></i> <strong>AI LOG:</strong></div>
+                <p id="aiComment" style="margin-top: 5px;">Waiting for data stream...</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-api">
+        <p style="font-size: 0.7rem; color: #444; margin-bottom: 5px;">API CONNECTION KEY</p>
+        <!-- تم وضع مفتاحك هنا كقيمة افتراضية -->
+        <input type="text" class="api-input" id="apiKey" value="7e47aed16d534522a56be87f76f2029d">
+    </div>
+
+    <script src="script.js"></script>
+    </body></html>
